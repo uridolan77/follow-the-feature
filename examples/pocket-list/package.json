@@ -1,0 +1,10 @@
+{
+  "name": "pocket-list",
+  "description": "A tiny reading list. Archive a book on the server and remember a compact view in the browser.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test app.test.mjs"
+  }
+}

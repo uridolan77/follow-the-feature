@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pocket List</title>
+  <style>
+    body {
+      font: 18px/1.5 system-ui;
+      background: #f7f8f4;
+      color: #203630;
+      max-width: 40rem;
+      margin: 12vh auto;
+      padding: 1.5rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+    }
+    button {
+      font: inherit;
+      padding: 0.5rem 0.85rem;
+      border: 1px solid #638978;
+      background: white;
+      color: inherit;
+      border-radius: 0.5rem;
+      cursor: pointer;
+    }
+    article {
+      background: white;
+      border: 1px solid #cdd9ce;
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 0.65rem;
+    }
+    .compact article {
+      padding: 0.35rem 1rem;
+    }
+    #status {
+      min-height: 1.5rem;
+    }
+  </style>
+  <h1>Pocket List</h1>
+  <article><strong id="title">Loading reading list…</strong></article>
+  <button id="archive">Archive item</button>
+  <button id="compact" aria-pressed="false">Compact view</button>
+  <p id="status" role="status" aria-live="polite"></p>
+  <script type="module" src="./client.js"></script>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "follow-the-feature",
+  "version": "0.1.0",
+  "description": "Follow a button or a request through a small web application's source code.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "follow-the-feature": "./bin/follow-the-feature.mjs"
+  },
+  "scripts": {
+    "start": "node bin/follow-the-feature.mjs",
+    "test": "node --test test/*.test.mjs",
+    "demo": "node bin/follow-the-feature.mjs demo"
+  },
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@babel/parser": "7.29.15",
+    "@babel/traverse": "7.29.15",
+    "parse5": "8.1.1"
+  }
+}

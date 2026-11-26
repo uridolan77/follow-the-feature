@@ -1,0 +1,373 @@
+<!doctype html><!-- follow-the-feature report --><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>pocket-list · Follow the Feature</title><style>:root {
+  --paper: #faf9f5;
+  --panel: #fff;
+  --ink: #1b292a;
+  --quiet: #4d6060;
+  --stroke: #ccd8d2;
+  --accent: #075b50;
+  --soft: #e4f2ea;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 960px;
+  margin: auto;
+  padding: 28px clamp(17px, 5vw, 54px) 70px;
+}
+header {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--stroke);
+  font-size: 0.84rem;
+  color: var(--quiet);
+}
+header strong {
+  color: var(--accent);
+}
+h1 {
+  font-family: 'Iowan Old Style', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.4rem, 7vw, 4.1rem);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  margin: 36px 0 25px;
+  overflow-wrap: anywhere;
+}
+h2,
+h4,
+h5,
+p,
+dl {
+  margin: 0;
+}
+h2 {
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+}
+.orientation {
+  border-left: 3px solid #398476;
+  background: #edf2ec;
+  border-radius: 0 10px 10px 0;
+  padding: 17px 20px;
+}
+.orientation dl {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 9px 12px;
+  margin-top: 11px;
+}
+.orientation dt,
+.type,
+.filter label,
+#matches,
+.coverage,
+.unresolved {
+  font-size: 0.83rem;
+  color: var(--quiet);
+}
+dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+code,
+.excerpt summary {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+}
+.orientation code,
+.folders {
+  font-size: 0.82rem;
+}
+.filter {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 30px;
+}
+.filter label {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+}
+input {
+  border: 1px solid #94aaa2;
+  background: white;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+#matches {
+  margin: 5px 0 11px;
+}
+.feature {
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  margin: 8px 0;
+}
+.feature > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 17px;
+  list-style: none;
+  cursor: pointer;
+}
+.feature > summary::-webkit-details-marker {
+  display: none;
+}
+.feature b {
+  font-size: 1.08rem;
+}
+.feature small {
+  display: block;
+  color: var(--quiet);
+  font-size: 0.78rem;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+.plus {
+  font-size: 1.4rem;
+  color: var(--accent);
+}
+.feature[open] > summary .plus {
+  transform: rotate(45deg);
+}
+.path {
+  border-top: 1px solid var(--stroke);
+  padding: 16px 19px 18px;
+}
+.path h4 {
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  letter-spacing: -0.015em;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.evidence {
+  font-size: 0.83rem;
+  margin: 6px 0 12px;
+  color: var(--quiet);
+}
+.seen {
+  color: var(--accent);
+  font-weight: 650;
+}
+.steps {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.steps > li {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  border-top: 1px solid #e9eeea;
+  padding: 7px 0;
+}
+.steps strong {
+  font-size: 0.89rem;
+  overflow-wrap: anywhere;
+}
+.excerpt {
+  margin-top: 2px;
+}
+.excerpt summary,
+.location {
+  color: var(--accent);
+  font-size: 0.8rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.excerpt pre {
+  background: #f4f6f2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+  font-size: 0.75rem;
+  padding: 8px;
+  border-radius: 5px;
+  margin: 6px 0 0;
+}
+.here {
+  color: #07483c;
+  font-weight: bold;
+}
+.unresolved,
+.related,
+.coverage {
+  margin-top: 13px;
+}
+.related h5 {
+  color: var(--quiet);
+  font-size: 0.83rem;
+}
+.coverage {
+  padding: 13px 0;
+  border-top: 1px solid var(--stroke);
+  line-height: 1.55;
+}
+.coverage summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.coverage p {
+  margin-top: 8px;
+}
+summary:focus-visible,
+input:focus-visible {
+  outline: 3px solid #188071;
+  outline-offset: 2px;
+}
+#empty {
+  padding: 14px 0;
+}
+.feature[hidden],
+[hidden] {
+  display: none;
+}
+@media (max-width: 580px) {
+  main {
+    padding-top: 15px;
+  }
+  .orientation {
+    padding: 14px;
+  }
+  .orientation dl {
+    grid-template-columns: 76px 1fr;
+  }
+  .filter {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .steps > li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .path {
+    padding: 12px;
+  }
+  .type {
+    font-size: 0.73rem;
+  }
+  .feature > summary {
+    padding: 12px;
+  }
+  .evidence {
+    line-height: 1.4;
+  }
+  header {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+}
+.description {
+  font-size: 1.04rem;
+  color: var(--quiet);
+  max-width: 65ch;
+  line-height: 1.5;
+  margin: -12px 0 23px;
+}
+</style></head><body><main><header><strong>Follow the Feature</strong><span>Bundled example</span></header><h1>pocket-list</h1><p class="description">A tiny reading list. Archive a book on the server and remember a compact view in the browser.</p><section class="orientation"><h2>Start here</h2><dl><dt>Open first</dt><dd><code>index.html</code> <code>server.mjs</code></dd><dt>Run locally</dt><dd><code>npm run start</code> <code>npm run test</code></dd><dt>Source files</dt><dd class="folders"><span><code>./</code> 6</span></dd></dl></section><div class="filter"><h2>Feature paths</h2><label>Find an action or file <input type="search" id="filter" placeholder="e.g. archive or store.mjs"></label></div><p id="matches" aria-live="polite">2 groups</p><details class="feature" data-search="archive item
+post
+/api/items/:id/archive
+client.js
+index.html archive item
+client.js archive
+client.js onarchive
+requests.js archiveitem
+requests.js post /api/items/:id/archive (fetch)
+server.mjs method/path/handler table
+server.mjs archiverequest
+store.mjs archiveinstore
+store.mjs file operation writefile
+archive item
+get
+/api/items
+client.js
+index.html archive item
+client.js archive
+client.js onarchive
+client.js loaditems
+client.js get /api/items (fetch)
+server.mjs method/path/handler table
+server.mjs listitems" open><summary><span><b>Archive item</b><small>POST /api/items/:id/archive   ·   GET /api/items</small></span><span class="plus" aria-hidden="true">+</span></summary><div class="path"><h4>POST /api/items/:id/archive</h4><p class="evidence seen">Recorded HTTP · HTTP 200 × 1.</p><ol class="steps"><li><div class="type">Control</div><div><strong>Archive item</strong><details class="excerpt"><summary>index.html:43</summary><pre><code><span>42     &lt;article&gt;&lt;strong id=&quot;title&quot;&gt;Loading reading list…&lt;/strong&gt;&lt;/article&gt;</span>
+<span class="here">43     &lt;button id=&quot;archive&quot;&gt;Archive item&lt;/button&gt;</span>
+<span>44     &lt;button id=&quot;compact&quot; aria-pressed=&quot;false&quot;&gt;Compact view&lt;/button&gt;</span></code></pre></details></div></li><li><div class="type">Event binding</div><div><strong>archive</strong><details class="excerpt"><summary>client.js:37</summary><pre><code><span>36   </span>
+<span class="here">37   archive.addEventListener(&#39;click&#39;, onArchive);</span>
+<span>38   compact.addEventListener(&#39;click&#39;, rememberView);</span></code></pre></details></div></li><li><div class="type">Calls</div><div><strong>onArchive</strong><details class="excerpt"><summary>client.js:18</summary><pre><code><span>17   </span>
+<span class="here">18   async function onArchive() {</span>
+<span>19     if (!current) return;</span></code></pre></details></div></li><li><div class="type">Calls</div><div><strong>archiveItem</strong><details class="excerpt"><summary>requests.js:1</summary><pre><code><span class="here">1   export async function archiveItem(id) {</span>
+<span>2     const response = await fetch(</span></code></pre></details></div></li><li><div class="type">Request in source</div><div><strong>POST /api/items/:id/archive (fetch)</strong><details class="excerpt"><summary>requests.js:2</summary><pre><code><span>1   export async function archiveItem(id) {</span>
+<span class="here">2     const response = await fetch(</span>
+<span>3       &#39;/api/items/&#39; + encodeURIComponent(id) + &#39;/archive&#39;,</span></code></pre></details></div></li><li><div class="type">Handler candidate</div><div><strong>Method/path/handler table</strong><details class="excerpt"><summary>server.mjs:25</summary><pre><code><span>24       [&#39;GET&#39;, /^\/api\/items$/, listItems],</span>
+<span class="here">25       [&#39;POST&#39;, /^\/api\/items\/([\w-]+)\/archive$/, archiveRequest],</span>
+<span>26     ];</span></code></pre></details></div></li><li><div class="type">Handler implementation</div><div><strong>archiveRequest</strong><details class="excerpt"><summary>server.mjs:19</summary><pre><code><span>18     }</span>
+<span class="here">19     async function archiveRequest(match) {</span>
+<span>20       const item = await archiveInStore(dataFile, match[1]);</span></code></pre></details></div></li><li><div class="type">Calls</div><div><strong>archiveInStore</strong><details class="excerpt"><summary>store.mjs:12</summary><pre><code><span>11   </span>
+<span class="here">12   export async function archiveInStore(file, id) {</span>
+<span>13     const items = await readItems(file);</span></code></pre></details></div></li><li><div class="type">Possible state change</div><div><strong>File operation writeFile</strong><details class="excerpt"><summary>store.mjs:17</summary><pre><code><span>16     item.archived = true;</span>
+<span class="here">17     await writeFile(file, JSON.stringify(items) + &#39;\n&#39;);</span>
+<span>18     return item;</span></code></pre></details></div></li></ol><section class="related"><h5>Related test source</h5><ul class="steps"><li><div class="type">Path mention</div><div><strong>archived items remain archived when read again</strong><details class="excerpt"><summary>app.test.mjs:9</summary><pre><code><span>8   </span>
+<span class="here">9   test(&#39;archived items remain archived when read again&#39;, async () =&gt; {</span>
+<span>10     const tmp = await mkdtemp(path.join(os.tmpdir(), &#39;pocket-list-&#39;));</span></code></pre></details></div></li></ul></section></div><div class="path"><h4>GET /api/items</h4><p class="evidence seen">Recorded HTTP · HTTP 200 × 2.</p><ol class="steps"><li><div class="type">Control</div><div><strong>Archive item</strong><details class="excerpt"><summary>index.html:43</summary><pre><code><span>42     &lt;article&gt;&lt;strong id=&quot;title&quot;&gt;Loading reading list…&lt;/strong&gt;&lt;/article&gt;</span>
+<span class="here">43     &lt;button id=&quot;archive&quot;&gt;Archive item&lt;/button&gt;</span>
+<span>44     &lt;button id=&quot;compact&quot; aria-pressed=&quot;false&quot;&gt;Compact view&lt;/button&gt;</span></code></pre></details></div></li><li><div class="type">Event binding</div><div><strong>archive</strong><details class="excerpt"><summary>client.js:37</summary><pre><code><span>36   </span>
+<span class="here">37   archive.addEventListener(&#39;click&#39;, onArchive);</span>
+<span>38   compact.addEventListener(&#39;click&#39;, rememberView);</span></code></pre></details></div></li><li><div class="type">Calls</div><div><strong>onArchive</strong><details class="excerpt"><summary>client.js:18</summary><pre><code><span>17   </span>
+<span class="here">18   async function onArchive() {</span>
+<span>19     if (!current) return;</span></code></pre></details></div></li><li><div class="type">Calls</div><div><strong>loadItems</strong><details class="excerpt"><summary>client.js:9</summary><pre><code><span>8   </span>
+<span class="here">9   async function loadItems() {</span>
+<span>10     const response = await fetch(&#39;/api/items&#39;);</span></code></pre></details></div></li><li><div class="type">Request in source</div><div><strong>GET /api/items (fetch)</strong><details class="excerpt"><summary>client.js:10</summary><pre><code><span>9   async function loadItems() {</span>
+<span class="here">10     const response = await fetch(&#39;/api/items&#39;);</span>
+<span>11     if (!response.ok) throw new Error(&#39;Reading list unavailable&#39;);</span></code></pre></details></div></li><li><div class="type">Handler candidate</div><div><strong>Method/path/handler table</strong><details class="excerpt"><summary>server.mjs:24</summary><pre><code><span>23     const routes = [</span>
+<span class="here">24       [&#39;GET&#39;, /^\/api\/items$/, listItems],</span>
+<span>25       [&#39;POST&#39;, /^\/api\/items\/([\w-]+)\/archive$/, archiveRequest],</span></code></pre></details></div></li><li><div class="type">Handler implementation</div><div><strong>listItems</strong><details class="excerpt"><summary>server.mjs:16</summary><pre><code><span>15   export function makeServer(dataFile) {</span>
+<span class="here">16     async function listItems() {</span>
+<span>17       return [200, await readItems(dataFile)];</span></code></pre></details></div></li></ol><section class="related"><h5>Related test source</h5><ul class="steps"><li><div class="type">Path mention</div><div><strong>archived items remain archived when read again</strong><details class="excerpt"><summary>app.test.mjs:9</summary><pre><code><span>8   </span>
+<span class="here">9   test(&#39;archived items remain archived when read again&#39;, async () =&gt; {</span>
+<span>10     const tmp = await mkdtemp(path.join(os.tmpdir(), &#39;pocket-list-&#39;));</span></code></pre></details></div></li></ul></section></div></details><details class="feature" data-search="compact view
+pocket-list.compact
+client.js
+index.html compact view
+client.js compact
+client.js rememberview
+client.js localstorage.setitem · pocket-list.compact"><summary><span><b>Compact view</b><small>localStorage.setItem · pocket-list.compact</small></span><span class="plus" aria-hidden="true">+</span></summary><div class="path"><h4>localStorage.setItem · pocket-list.compact</h4><p class="evidence ">Browser storage. HTTP captures do not observe this operation.</p><ol class="steps"><li><div class="type">Control</div><div><strong>Compact view</strong><details class="excerpt"><summary>index.html:44</summary><pre><code><span>43     &lt;button id=&quot;archive&quot;&gt;Archive item&lt;/button&gt;</span>
+<span class="here">44     &lt;button id=&quot;compact&quot; aria-pressed=&quot;false&quot;&gt;Compact view&lt;/button&gt;</span>
+<span>45     &lt;p id=&quot;status&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;</span></code></pre></details></div></li><li><div class="type">Event binding</div><div><strong>compact</strong><details class="excerpt"><summary>client.js:38</summary><pre><code><span>37   archive.addEventListener(&#39;click&#39;, onArchive);</span>
+<span class="here">38   compact.addEventListener(&#39;click&#39;, rememberView);</span>
+<span>39   const compactInitially = localStorage.getItem(&#39;pocket-list.compact&#39;) === &#39;true&#39;;</span></code></pre></details></div></li><li><div class="type">Calls</div><div><strong>rememberView</strong><details class="excerpt"><summary>client.js:31</summary><pre><code><span>30   </span>
+<span class="here">31   function rememberView() {</span>
+<span>32     const enabled = document.body.classList.toggle(&#39;compact&#39;);</span></code></pre></details></div></li><li><div class="type">Browser storage</div><div><strong>localStorage.setItem · pocket-list.compact</strong><details class="excerpt"><summary>client.js:33</summary><pre><code><span>32     const enabled = document.body.classList.toggle(&#39;compact&#39;);</span>
+<span class="here">33     localStorage.setItem(&#39;pocket-list.compact&#39;, String(enabled));</span>
+<span>34     compact.setAttribute(&#39;aria-pressed&#39;, String(enabled));</span></code></pre></details></div></li></ol></div></details><p id="empty" hidden>No matching feature path. Check the scan details for coverage.</p><details class="coverage"><summary>Scan details and evidence limits</summary><p>5 JS/TS files parsed · 1 HTML document · 2 handler declarations.</p><p>Source steps identify possible calls. HTTP evidence records a method, path and response at one origin. The capture cannot identify which control sent a request or which handler or storage operation ran. Test references point to source.</p></details></main><script>const filter = document.getElementById('filter');
+const cards = Array.from(document.querySelectorAll('.feature'));
+const matches = document.getElementById('matches');
+const empty = document.getElementById('empty');
+
+filter.addEventListener('input', () => {
+  const query = filter.value.trim().toLowerCase();
+  let visible = 0;
+  for (const card of cards) {
+    card.hidden = !card.dataset.search.includes(query);
+    if (!card.hidden) visible++;
+  }
+  matches.textContent = visible + (visible === 1 ? ' group' : ' groups');
+  empty.hidden = visible > 0;
+});
+</script></body></html>

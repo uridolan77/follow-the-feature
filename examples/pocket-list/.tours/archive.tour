@@ -1,0 +1,115 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/codetour/main/schema.json",
+  "title": "pocket-list · Follow the Feature",
+  "description": "Source-linked feature paths. Test references identify source, not run results.",
+  "steps": [
+    {
+      "title": "Archive item · Control",
+      "file": "index.html",
+      "line": 43,
+      "description": "Archive item  \nPOST /api/items/:id/archive  \nRecorded HTTP · HTTP 200 × 1."
+    },
+    {
+      "title": "Event binding",
+      "file": "client.js",
+      "line": 37,
+      "description": "archive  \nPOST /api/items/:id/archive"
+    },
+    {
+      "title": "Calls",
+      "file": "client.js",
+      "line": 18,
+      "description": "onArchive  \nPOST /api/items/:id/archive"
+    },
+    {
+      "title": "Calls",
+      "file": "requests.js",
+      "line": 1,
+      "description": "archiveItem  \nPOST /api/items/:id/archive"
+    },
+    {
+      "title": "Request in source",
+      "file": "requests.js",
+      "line": 2,
+      "description": "POST /api/items/:id/archive (fetch)  \nPOST /api/items/:id/archive"
+    },
+    {
+      "title": "Handler candidate",
+      "file": "server.mjs",
+      "line": 25,
+      "description": "Method/path/handler table  \nPOST /api/items/:id/archive"
+    },
+    {
+      "title": "Handler implementation",
+      "file": "server.mjs",
+      "line": 19,
+      "description": "archiveRequest  \nPOST /api/items/:id/archive"
+    },
+    {
+      "title": "Calls",
+      "file": "store.mjs",
+      "line": 12,
+      "description": "archiveInStore  \nPOST /api/items/:id/archive"
+    },
+    {
+      "title": "Possible state change",
+      "file": "store.mjs",
+      "line": 17,
+      "description": "File operation writeFile  \nPOST /api/items/:id/archive"
+    },
+    {
+      "title": "Related test source",
+      "description": "The test mentions this path. archived items remain archived when read again",
+      "file": "app.test.mjs",
+      "line": 9
+    },
+    {
+      "title": "Archive item · Control",
+      "file": "index.html",
+      "line": 43,
+      "description": "Archive item  \nGET /api/items  \nRecorded HTTP · HTTP 200 × 2."
+    },
+    {
+      "title": "Event binding",
+      "file": "client.js",
+      "line": 37,
+      "description": "archive  \nGET /api/items"
+    },
+    {
+      "title": "Calls",
+      "file": "client.js",
+      "line": 18,
+      "description": "onArchive  \nGET /api/items"
+    },
+    {
+      "title": "Calls",
+      "file": "client.js",
+      "line": 9,
+      "description": "loadItems  \nGET /api/items"
+    },
+    {
+      "title": "Request in source",
+      "file": "client.js",
+      "line": 10,
+      "description": "GET /api/items (fetch)  \nGET /api/items"
+    },
+    {
+      "title": "Handler candidate",
+      "file": "server.mjs",
+      "line": 24,
+      "description": "Method/path/handler table  \nGET /api/items"
+    },
+    {
+      "title": "Handler implementation",
+      "file": "server.mjs",
+      "line": 16,
+      "description": "listItems  \nGET /api/items"
+    },
+    {
+      "title": "Related test source",
+      "description": "The test mentions this path. archived items remain archived when read again",
+      "file": "app.test.mjs",
+      "line": 9
+    }
+  ]
+}
